@@ -9,7 +9,7 @@
 
 namespace sjtu {
 class int2048 {
-  static const int base = 100;
+  static const int base = 1000;
   std::vector<int> d;
   int sign;
   void norm();
@@ -60,7 +60,7 @@ int2048::int2048() : d(1, 0), sign(1) {}
 int2048::int2048(long long x) : sign(1) { unsigned long long v; if (x < 0) { sign = -1; v = -(unsigned long long)x; } else v = x; do { d.push_back(v % base); v /= base; } while (v); norm(); }
 int2048::int2048(const std::string &s) { read(s); }
 int2048::int2048(const int2048 &x) : d(x.d), sign(x.sign) {}
-void int2048::read(const std::string &s) { d.clear(); sign = 1; size_t p = 0; if (p < s.size() && (s[p] == '-' || s[p] == '+')) { if (s[p] == '-') sign = -1; ++p; } while (p < s.size() && s[p] == '0') ++p; for (size_t e = s.size(); e > p;) { size_t b = e >= p + 2 ? e - 2 : p; int v = 0; for (size_t i = b; i < e; ++i) v = v * 10 + s[i] - '0'; d.push_back(v); e = b; } if (d.empty()) d.push_back(0); norm(); }
+void int2048::read(const std::string &s) { d.clear(); sign = 1; size_t p = 0; if (p < s.size() && (s[p] == '-' || s[p] == '+')) { if (s[p] == '-') sign = -1; ++p; } while (p < s.size() && s[p] == '0') ++p; for (size_t e = s.size(); e > p;) { size_t b = e >= p + 3 ? e - 3 : p; int v = 0; for (size_t i = b; i < e; ++i) v = v * 10 + s[i] - '0'; d.push_back(v); e = b; } if (d.empty()) d.push_back(0); norm(); }
 void int2048::print() { std::cout << *this; }
 int int2048::cmpabs(const int2048 &a, const int2048 &b) { if (a.d.size() != b.d.size()) return a.d.size() < b.d.size() ? -1 : 1; for (size_t i = a.d.size(); i--;) if (a.d[i] != b.d[i]) return a.d[i] < b.d[i] ? -1 : 1; return 0; }
 int2048 int2048::absadd(const int2048 &a, const int2048 &b) { int2048 r; r.d.assign((a.d.size() > b.d.size() ? a.d.size() : b.d.size()) + 1, 0); int c = 0; for (size_t i = 0; i < r.d.size(); ++i) { int v = c + (i < a.d.size() ? a.d[i] : 0) + (i < b.d.size() ? b.d[i] : 0); r.d[i] = v % base; c = v / base; } r.norm(); return r; }
@@ -74,6 +74,6 @@ int2048 &int2048::operator*=(const int2048 &b){int s=sign*b.sign;int2048 r=absmu
 int2048 &int2048::operator/=(const int2048 &b){int s=sign*b.sign;std::pair<int2048,int2048> z=absdivmod(*this,b);if(s<0 && !(z.second.d.size()==1&&!z.second.d[0])){z.first+=int2048(1);z.second=abssub(b,z.second);z.second.sign=b.sign;}z.first.sign=s;z.first.norm();*this=z.first;return *this;}
 int2048 &int2048::operator%=(const int2048 &b){int2048 q=*this/b;*this-=q*b;return *this;}
 int2048 operator+(int2048 a,const int2048&b){return a+=b;}int2048 operator-(int2048 a,const int2048&b){return a-=b;}int2048 operator*(int2048 a,const int2048&b){return a*=b;}int2048 operator/(int2048 a,const int2048&b){return a/=b;}int2048 operator%(int2048 a,const int2048&b){return a%=b;}int2048 add(int2048 a,const int2048&b){return a+=b;}int2048 minus(int2048 a,const int2048&b){return a-=b;}
-std::istream &operator>>(std::istream&i,int2048&x){std::string s;i>>s;x.read(s);return i;}std::ostream &operator<<(std::ostream&o,const int2048&x){if(x.sign<0)o<<'-';o<<x.d.back();for(size_t i=x.d.size()-1;i--;) {o<<char('0'+x.d[i]/10)<<char('0'+x.d[i]%10);}return o;}
+std::istream &operator>>(std::istream&i,int2048&x){std::string s;i>>s;x.read(s);return i;}std::ostream &operator<<(std::ostream&o,const int2048&x){if(x.sign<0)o<<'-';o<<x.d.back();for(size_t i=x.d.size()-1;i--;) {o<<char('0'+x.d[i]/100)<<char('0'+(x.d[i]/10)%10)<<char('0'+x.d[i]%10);}return o;}
 bool operator==(const int2048&a,const int2048&b){return a.sign==b.sign&&a.d==b.d;}bool operator!=(const int2048&a,const int2048&b){return !(a==b);}bool operator<(const int2048&a,const int2048&b){if(a.sign!=b.sign)return a.sign<b.sign;int c=int2048::cmpabs(a,b);return a.sign>0?c<0:c>0;}bool operator>(const int2048&a,const int2048&b){return b<a;}bool operator<=(const int2048&a,const int2048&b){return !(b<a);}bool operator>=(const int2048&a,const int2048&b){return !(a<b);}
 }

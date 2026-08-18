@@ -9,7 +9,7 @@
 
 namespace sjtu {
 class int2048 {
-  static const int base = 100;
+  static const int base = 1000;
   std::vector<int> d;
   int sign;
   void norm();
